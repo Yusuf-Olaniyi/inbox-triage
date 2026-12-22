@@ -1,0 +1,27 @@
+[project]
+name = "inbox-triage"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Yusuf Olaniyi", email = "olaniyiyusuf2000@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "ai-sprint-core",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+ai-sprint-core = { git = "https://github.com/Yusuf-Olaniyi/ai-sprint-core" }
+
+[dependency-groups]
+dev = [
+    "datasets>=5.2.0",
+    "pytest>=9.2.0",
+]

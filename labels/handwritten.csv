@@ -1,0 +1,41 @@
+﻿id,source,text,suggested_category,category,urgency,notes
+h001,written,"Hi, I think I've been charged twice for order 48213. Both payments show on my bank app this morning.",,billing,urgent,
+h002,written,"My card was charged ₦18,500 but I never got an order confirmation and there's nothing in my account.",,billing,urgent,
+h003,written,You took $89 from my account but my basket was $54. Please check what happened.,,billing,urgent,
+h004,written,"Just checking, there are three identical charges from your store on my statement today. Is that a mistake?",,billing,urgent,adjudicated: rule 2 money taken wrongly; calm tone does not lower urgency
+h005,written,"I cancelled my order yesterday and got the cancellation email, but you charged me anyway this morning.",,billing,urgent,adjudicated: ambiguous billing vs refund; billing because the charge should not have happened
+h006,written,"Hello, a payment of KSh 4,200 to your shop appeared on my card, but I haven't bought anything from you.",,billing,urgent,
+h007,written,Someone changed the email on my account last night. I didn't do it and now I can't log in.,,account,urgent,
+h008,written,I got a login alert from a country I've never been to. Can you lock my account?,,account,urgent,
+h009,written,I received an email that looks like it's from you asking for my card PIN to 'verify' an order. Is this real?,,account,urgent,
+h010,written,"There are orders in my account history that I never placed, all going to an address in Abuja.",,account,urgent,
+h011,written,If my refund isn't processed by tomorrow I'm filing a chargeback with my bank.,,refund,urgent,
+h012,written,I've spoken to a lawyer about the damaged sofa. Please send me the contact details of your legal department.,,contact,urgent,adjudicated: rule 3 legal threat
+h013,written,This is the third time I'm asking for my money back. I'll be reporting your shop to the consumer protection council today.,,refund,urgent,
+h014,written,My bank says I can dispute the payment for order 51190 because it never arrived. I'll do that unless I hear from you.,,refund,urgent,adjudicated: rule 3 bank dispute threat
+h015,written,Your ad promised free delivery and you charged me for it anyway. I'm going to report this as false advertising.,,billing,urgent,"adjudicated: rules 2 and 3, charged wrongly plus threat to report"
+h016,written,I just placed order 60214 and typed my old address by mistake. It hasn't shipped yet. Can you change it to 14 Bode Thomas Street?,,delivery,urgent,"adjudicated: rule 5 preventable, not shipped yet"
+h017,written,"Please cancel order 60341 before it goes out, I ordered the wrong size.",,order,urgent,
+h018,written,I accidentally ordered 20 mugs instead of 2 in order 59987. Can you fix it before it's packed?,,order,urgent,
+h019,written,My order says 'out for delivery' but I'm not home today. Can the driver leave it with my neighbour at number 12?,,delivery,urgent,
+h020,written,"Wrong colour on order 60102, I meant blue, not red. It still says processing, please change it.",,order,urgent,"adjudicated: rule 5 preventable, still processing"
+h021,written,Your checkout page keeps giving an error when I try to pay. I've tried three different cards.,,billing,urgent,
+h022,written,Your website has been showing a blank page for the last 20 minutes.,,feedback,urgent,
+h023,written,I can add items to my cart but the 'Pay now' button does nothing when I click it.,,billing,urgent,
+h024,written,"Your discount code SAVE10 gives an error for everyone in our office, we've all tried it.",,billing,urgent,
+h025,written,I keep getting 'payment declined' on your site but my bank says there's nothing wrong with my card. My sister has the same problem.,,billing,urgent,
+h026,written,The kettle I bought from you sparked and burned my hand when I plugged it in.,,feedback,urgent,"adjudicated: rule 1 safety, injury"
+h027,written,The lids on the baby bottles from my order are cracking and leaking hot milk. Are these safe to use?,,feedback,urgent,adjudicated: rule 1 safety
+h028,written,I saw on the news that the phone charger model you sell is being recalled. I have two from your store.,,feedback,urgent,"adjudicated: rule 1 safety, recall; no action requested so feedback"
+h029,written,THIS IS RIDICULOUS!!! I've been waiting THREE DAYS for my invoice. Send it now.,,billing,normal,
+h030,written,Do you deliver to Kigali? I need to decide by tonight.,,delivery,normal,
+h031,written,I want to speak to a manager. NOW.,,contact,normal,
+h032,written,My tracking says delivered but there's nothing at my door. Can you look into it?,,delivery,normal,
+h033,written,"URGENT: please update my newsletter preferences, I only want weekly emails.",,account,low,adjudicated: rule 7 newsletter preferences; the word URGENT does not make it urgent
+h034,written,Urgent question: what's your return policy for sale items?,,refund,normal,
+h035,written,"Hello! No rush at all, but could you resend the invoice for my March order when you have a moment?",,billing,normal,adjudicated: rule 8 action needed (resend invoice)
+h036,written,Absolutely furious that the cushion is a slightly different colour from the photo.,,feedback,normal,
+h037,written,I'd like to cancel order 58820. It isn't due for two weeks and I've found it cheaper elsewhere.,,order,normal,"adjudicated: not preventable-urgent, two weeks to spare"
+h038,written,Just wanted to say your delivery driver was really kind. Five stars!,,feedback,low,
+h039,written,My refund was approved 4 days ago but hasn't reached my bank yet. When should I expect it?,,refund,normal,adjudicated: refund status is refund
+h040,written,Can someone call me back about switching my account to a business account? My number is 0803 555 0142.,,account,normal,"adjudicated: problem stated (account change), so label the problem"

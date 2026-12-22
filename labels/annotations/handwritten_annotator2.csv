@@ -1,0 +1,41 @@
+﻿id,category,urgency,notes
+h001,billing,urgent,
+h002,billing,urgent,
+h003,billing,urgent,
+h004,billing,urgent,calm tone
+h005,billing,urgent,
+h006,billing,urgent,could also be read as security
+h007,account,urgent,
+h008,account,urgent,
+h009,account,urgent,scam using the store's name; no category fits exactly
+h010,account,urgent,
+h011,refund,urgent,
+h012,contact,urgent,"problem stated, but the action requested is a contact"
+h013,refund,urgent,
+h014,refund,urgent,
+h015,billing,urgent,
+h016,delivery,urgent,
+h017,order,urgent,
+h018,order,urgent,
+h019,delivery,urgent,
+h020,order,urgent,
+h021,billing,urgent,
+h022,feedback,urgent,no category fits site problems
+h023,billing,urgent,
+h024,billing,urgent,several customers affected
+h025,billing,urgent,several customers affected
+h026,feedback,urgent,safety
+h027,feedback,urgent,safety
+h028,feedback,urgent,safety
+h029,billing,normal,"angry, not urgent"
+h030,delivery,normal,customer in a hurry; nothing lost by waiting
+h031,contact,normal,tone only
+h032,delivery,normal,loss already happened; carrier takes days
+h033,account,low,"says urgent, isn't"
+h034,refund,normal,"says urgent, isn't"
+h035,billing,normal,
+h036,feedback,normal,complaint with no action requested; guidelines don't say normal or low
+h037,order,normal,time to spare
+h038,feedback,low,
+h039,refund,normal,
+h040,account,normal,"request for a call, but the problem is stated"
