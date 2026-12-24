@@ -12,7 +12,7 @@ def build_model() -> Pipeline:
     """
     return Pipeline(
         [
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
+            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, stop_words="english")),
             ("clf", LogisticRegression(class_weight="balanced", max_iter=1000)),
         ]
     )
