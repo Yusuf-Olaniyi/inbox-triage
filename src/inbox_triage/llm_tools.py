@@ -82,3 +82,25 @@ class RequestBudget:
             raise RequestBudgetExceeded(f"request budget of {self.limit} used up")
         self.used += 1
         return self.llm(prompt)
+
+
+class DailyRequestBudget:
+    """Like RequestBudget, but the count starts again each UTC day. For the public demo.
+
+    Groq's own limit is a rolling 24 hours, so set `limit` well below 100 to leave room.
+    """
+
+    def __init__(self, llm: LLMFn, limit: int, today: Callable[[], str] | None = None) -> None:
+        self.llm, self.limit, self.used = llm, limit, 0
+        self.today = today or (lambda: time.strftime("%Y-%m-%d", time.gmtime()))
+        self._day = self.today()
+        self._lock = threading.Lock()
+
+    def __call__(self, prompt: str) -> str:
+        with self._lock:
+            if self.today() != self._day:
+                self._day, self.used = self.today(), 0
+            if self.used >= self.limit:
+                raise RequestBudgetExceeded(f"daily demo budget of {self.limit} LLM requests used up")
+            self.used += 1
+        return self.llm(prompt)

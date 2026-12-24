@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inbox-triage</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5f6b7a; --line:#d9dee5; --bg:#f6f7f9; --urgent:#b42318; --urgent-bg:#fef3f2; --ok:#05603a; --ok-bg:#ecfdf3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  p.lead { margin:0 0 24px; color:var(--muted); }
+  textarea { width:100%; min-height:140px; padding:12px; border:1px solid var(--line); border-radius:8px; font:inherit; resize:vertical; background:#fff; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 18px; align-items:center; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); border-radius:8px; padding:8px 20px; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .examples span { color:var(--muted); font-size:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .badges { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .badge { padding:4px 12px; border-radius:999px; font-weight:600; background:var(--bg); }
+  .badge.urgent { background:var(--urgent-bg); color:var(--urgent); }
+  .badge.normal, .badge.low { background:var(--ok-bg); color:var(--ok); }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:0; font-size:15px; }
+  dt { color:var(--muted); }
+  .error { color:var(--urgent); }
+  footer { margin-top:28px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>inbox-triage</h1>
+  <p class="lead">Paste a customer email. It is sorted into one of seven categories and flagged as urgent if keyword rules <em>or</em> an LLM say so.</p>
+
+  <textarea id="text" placeholder="e.g. I was charged twice for order 4471 and my bank says the second payment is still pending."></textarea>
+  <div class="row examples">
+    <span>Try:</span>
+    <button data-ex="I was charged twice for order 4471. Please fix this today.">Double charge</button>
+    <button data-ex="When will my package arrive? I ordered last week.">Where is my order</button>
+    <button data-ex="The kettle I bought sparked and burned my hand when I plugged it in.">Safety report</button>
+    <button data-ex="Just wanted to say the delivery driver was lovely. Thanks!">Compliment</button>
+  </div>
+  <div class="row"><button class="primary" id="go">Triage</button><span id="status"></span></div>
+
+  <div id="result"></div>
+
+  <footer>Held-out test set (99 emails, 9 urgent): rules OR LLM caught 9/9 with no false alarms; category macro F1 0.96.
+    The first request after a quiet spell can take about a minute while the server wakes up.
+    <a href="https://github.com/Yusuf-Olaniyi/inbox-triage">Source and evaluation</a></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  document.querySelectorAll("[data-ex]").forEach((b) => b.onclick = () => { $("text").value = b.dataset.ex; });
+
+  $("go").onclick = async () => {
+    const text = $("text").value.trim();
+    if (!text) { $("status").textContent = "Paste an email first."; return; }
+    $("go").disabled = true; $("status").textContent = "Working…"; $("result").innerHTML = "";
+    try {
+      const r = await fetch("/triage", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ text }) });
+      if (!r.ok) throw new Error(r.status === 422 ? "Email must be 1 to 5,000 characters." : `Server error ${r.status}`);
+      const d = await r.json();
+      const why = d.rule_reasons.length ? `rules: ${d.rule_reasons.join(", ")}` : "none";
+      $("result").innerHTML = `
+        <div class="card">
+          <div class="badges"><span class="badge ${esc(d.urgency)}">${esc(d.urgency)}</span><span class="badge">${esc(d.category)}</span></div>
+          <dl>
+            <dt>Keyword rules fired</dt><dd>${esc(why)}</dd>
+            <dt>LLM said</dt><dd>${d.llm_used ? `${esc(d.llm_urgency)} (checklist question ${esc(d.checklist_question)})` : "not used"}</dd>
+            ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}; category from the fallback model</dd>` : ""}
+          </dl>
+        </div>`;
+      $("status").textContent = "";
+    } catch (e) {
+      $("status").innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    } finally {
+      $("go").disabled = false;
+    }
+  };
+</script>
+</body>
+</html>
