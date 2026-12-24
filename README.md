@@ -2,13 +2,28 @@
 
 Sorts a small online store's support email by category and urgency, so urgent emails (double charges, safety problems, hacked accounts, a broken checkout) are seen first.
 
-**Live demo:** _add your Render URL here_ (free tier: the first request after a quiet spell takes about a minute).
+**Live demo:** https://inbox-triage-frbl.onrender.com (free tier: the first request after a quiet spell takes about a minute).
 
 ## How it decides
 
 - **Urgency:** an email is urgent if keyword rules **or** the LLM (gpt-oss-20b on Groq) says so. This is the combination that scored best on held-out data.
 - **Category:** one of seven (order, delivery, billing, refund, account, contact, feedback), from the LLM.
 - **If the LLM is unavailable** (no key, daily budget used up, unusable answer), the service still answers: rules decide urgency and a TF-IDF + logistic regression model decides category. The response says `"llm_used": false` and why, so a degraded answer is never passed off as a full one.
+
+## Connected to a real inbox
+
+```
+Email arrives in a dedicated Gmail inbox
+  → every 10 min, a scheduled GitHub Actions job reads new emails over IMAP (left unread)
+  → sends each one to the live /triage API
+  → adds Gmail labels: Triage/Urgent, Triage/Billing, ... plus `triaged` so it is never done twice
+  → posts urgent ones to a Slack channel, with the reason and a link to the email
+```
+
+- The poller ([src/inbox_triage/poller.py](src/inbox_triage/poller.py)) uses only the standard library, so the job starts in seconds.
+- An email gets the `triaged` label only after the API answers, so if the service is asleep or down, the email is simply retried next run.
+- Actions logs are public, so the poller prints only counts, never email text or addresses.
+- Why polling: it is free. In production this would use Gmail push notifications (Pub/Sub) and a database of processed messages, so alerts arrive in seconds rather than minutes.
 
 ## Evaluation data
 299 labelled emails: 259 from the Bitext customer support dataset and 40 hand-written cases (28 urgent). Labelling rules: [docs/labelling_guidelines.md](docs/labelling_guidelines.md). Split once into dev (200) and test (99), stratified by source and urgency.
