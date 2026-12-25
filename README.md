@@ -1,8 +1,7 @@
 # inbox-triage
 
 Sorts a small online store's support email by category and urgency, so urgent emails (double charges, safety problems, hacked accounts, a broken checkout) are seen first.
-
-**Live demo:** https://inbox-triage-frbl.onrender.com (free tier: the first request after a quiet spell takes about a minute).
+**▶ [Watch the demo video](https://youtu.be/3lA2WnwlpmE)** · **[Try it live](https://inbox-triage-frbl.onrender.com)** · Part of my AI automation portfolio: [niyi-yusuf-auto.github.io](https://niyi-yusuf-auto.github.io)
 
 ## How it decides
 
